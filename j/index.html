@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوة للعب في جمعة</title>
+<meta name="description" content="صاحبك يستناك في جمعة. اضغط وادخل.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="أرواح تلعب معانا في جمعة"><meta property="og:description" content="اضغط على الرابط وادخل للجمعة."><meta property="og:image" content="https://virus951.github.io/jamaa-releases/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffb52e">
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.join .in{padding:clamp(28px,6vw,72px) max(5vw,18px);max-width:820px}.join h1{font-size:clamp(38px,7vw,64px)}.join #invited{margin-top:22px;display:grid;gap:18px;justify-items:start}.join .code{font-weight:700;font-size:26px;letter-spacing:.06em;direction:ltr}.join #open{font-size:20px;min-height:66px;padding-inline:34px}
+.join .setup{margin-top:48px;padding-top:32px;border-top:3px solid var(--ink)}.join h2{font-size:32px}.join .get{justify-content:flex-start;margin-top:20px}.join [hidden]{display:none}
+@media(max-width:620px){.join .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="../"><img src="../logo.svg" alt="" width="46" height="46">جمعة</a><a href="../#download">التحميل</a></div></header>
+<main class="join">
+<div class="in">
+<h1 id="title">صاحبك يستناك في جمعة</h1>
+<div id="invited" hidden>
+<p>كود الدعوة: <bdi class="code" id="code"></bdi></p>
+<a class="btn" id="open" href="#">افتح جمعة وادخل</a>
+<p id="hint"></p>
+</div>
+<div class="setup"><h2>مازال ما عندكش جمعة؟</h2><p>حمّلها، ثم ارجع لهاد الصفحة واضغط الزر، ولا الصق الكود في التطبيق.</p>
+<div class="get"><a class="btn" data-for="windows" href="https://github.com/virus951/jamaa-releases/releases/latest/download/Jamaa-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500 10.500 4.400v7.100H3zM11.700 4.200 21 3v8.500h-9.300zM3 12.700h7.500v7.100L3 18.700zM11.700 12.700H21V21l-9.300-1.200z"/></svg><span>حمّل للحاسوب<small>ويندوز 10 و 11</small></span></a><a class="btn two" data-for="android" href="https://github.com/virus951/jamaa-releases/releases/latest/download/Jamaa-android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v12.500h10V5zm3.500 14v1.200h3V19z"/></svg><span>حمّل للهاتف<small>أندرويد 7 أو أحدث</small></span></a></div></div>
+</div>
+</main>
+<script>
+// الكود بعد # يبقى في المتصفح، ما يروحش للسيرفر
+const show = () => {
+  const code = (location.hash.match(/^#([0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4})$/i) || [])[1];
+  const android = /Android/i.test(navigator.userAgent);
+  const windows = /Windows/i.test(navigator.userAgent);
+  document.getElementById('invited').hidden = !code;
+  document.getElementById('title').textContent = code ? 'صاحبك يستناك في جمعة' : 'الدعوة ناقصة';
+  if (!code) return;
+  document.getElementById('code').textContent = code.toUpperCase();
+  const button = document.getElementById('open');
+  button.hidden = !android && !windows;
+  button.href = android ? `intent://join/${code.toUpperCase()}#Intent;scheme=jamaa;package=dz.jamaa.app;end` : `jamaa://join/${code.toUpperCase()}`;
+  document.getElementById('hint').textContent = android || windows
+    ? 'ما صرا والو؟ حمّل آخر نسخة من تحت.' : 'جمعة تخدم في ويندوز وأندرويد فقط. افتح الرابط من واحد منهم.';
+  if (android) document.querySelector('.get').prepend(document.querySelector('[data-for=android]'));
+};
+addEventListener('hashchange', show);
+show();
+</script>
+</body></html>
