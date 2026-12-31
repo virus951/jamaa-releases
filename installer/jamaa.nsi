@@ -61,6 +61,7 @@ Section "Uninstall"
   Delete "$DESKTOP\جمعة.lnk"
   Delete "$SMPROGRAMS\جمعة.lnk"
   DeleteRegKey HKCU "${UNINSTALL_KEY}"
+  DeleteRegKey HKCU "Software\Classes\jamaa"
   ${If} ${FileExists} "$INSTDIR\Jamaa.exe"
     RMDir /r "$INSTDIR"
   ${EndIf}
