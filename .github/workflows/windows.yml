@@ -1,0 +1,41 @@
+# Each release: put the newest Jamaa-app.zip into the full package and attach it as Jamaa-windows.zip.
+# If Electron changes, upload a new full package and change BASE_TAG.
+name: Windows package
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      BASE_TAG: v0.4.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build and upload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          gh release download $env:BASE_TAG --pattern Jamaa-win64.zip
+          gh release download $env:TAG --pattern Jamaa-app.zip
+          7z x Jamaa-win64.zip -owork
+          7z x Jamaa-app.zip -owork/Jamaa-win32-x64 -y
+          npm install --no-save --no-audit --no-fund rcedit@4.0.1
+          & ./node_modules/rcedit/bin/rcedit-x64.exe work/Jamaa-win32-x64/Jamaa.exe --set-icon icon.ico
+          Set-Location work
+          7z a -tzip -mx=9 ../Jamaa-windows.zip Jamaa-win32-x64
+          Set-Location ..
+          gh release upload $env:TAG Jamaa-windows.zip --clobber
